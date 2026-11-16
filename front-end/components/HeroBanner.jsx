@@ -75,7 +75,8 @@ export default function HeroBanner() {
         </div>
 
         {/* Eyebrow label */}
-        <p className="bn-label mb-6">Nova Coleção · Primavera 2025</p>
+        {/* Sem estação/ano: rótulo datado envelhece e passa descuido. */}
+        <p className="bn-label mb-6">Semijoias · Banho de ouro 18k</p>
 
         {/* Brand name */}
         <h1
@@ -113,11 +114,8 @@ export default function HeroBanner() {
           <Link className="bn-btn bn-btn-gold" href="/pecas">
             Explorar Coleção
           </Link>
-          <Link
-            className="bn-btn bn-btn-ghost"
-            href="/pecas"
-          >
-            Ver Novidades
+          <Link className="bn-btn bn-btn-ghost" href="#colecoes">
+            Ver Categorias
           </Link>
         </div>
       </motion.div>

@@ -15,7 +15,7 @@ export default async function Categories(){
   if (categories.length === 0) return null;
 
     return (
-      <section className="py-12 md:py-16">
+      <section className="scroll-mt-20 py-12 md:py-16" id="colecoes">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col items-center text-center">
             <span className="text-[0.65rem] font-medium uppercase tracking-[0.25em] text-muted-foreground">
@@ -26,7 +26,7 @@ export default async function Categories(){
             </h2>
             <div className="mt-4 h-px w-12 bg-foreground/30" />
             <p className="mt-4 max-w-2xl text-center text-sm text-muted-foreground">
-              Encontre a peça ideal em nossas coleções
+              Brincos, colares, anéis e pulseiras — escolhidos peça a peça
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6">

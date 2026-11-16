@@ -6,6 +6,8 @@ import Link from "next/link";
 import { ShoppingBag, Loader2 } from "lucide-react";
 import { useCart } from "@/lib/use-cart";
 
+const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
 const ProductCard = ({ product, priority = false }) => {
   const [isAdding, setIsAdding] = useState(false);
   const { addItem } = useCart();
@@ -31,8 +33,7 @@ const ProductCard = ({ product, priority = false }) => {
   // original price so it never renders as R$ 0,00
   const displayPrice = finalPrice ?? originalPrice;
 
-  const handleAddToCart = async (e) => {
-    e.preventDefault();
+  const handleAddToCart = async () => {
     setIsAdding(true);
     // addItem reports success or failure itself.
     try {
@@ -43,8 +44,10 @@ const ProductCard = ({ product, priority = false }) => {
   };
 
   return (
-    <Link href={`/pecas/${id}`} className="group block">
-      <div className="relative flex h-full flex-col overflow-hidden rounded-sm border border-border/60 bg-card transition-colors duration-300 hover:border-foreground/30">
+    // O botão fica fora do <Link>: elemento interativo dentro de <a> é HTML
+    // inválido e confunde leitor de tela e teclado.
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-border/60 bg-card transition-colors duration-300 hover:border-bn-gold/60">
+      <Link href={`/pecas/${id}`} className="flex flex-grow flex-col">
         {/* Image */}
         <div className="relative aspect-[4/5] overflow-hidden bg-muted">
           {image ? (
@@ -77,41 +80,42 @@ const ProductCard = ({ product, priority = false }) => {
 
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-sm font-medium tracking-[0.03em] text-foreground sm:text-base">
-              R$ {displayPrice.toFixed(2)}
+              {BRL.format(displayPrice)}
             </span>
             {hasDiscount && (
               <span className="text-xs text-muted-foreground line-through">
-                R$ {originalPrice.toFixed(2)}
+                {BRL.format(originalPrice)}
               </span>
             )}
           </div>
         </div>
+      </Link>
 
-        {/* Footer */}
-        <div className="p-3 pt-0 sm:p-4 sm:pt-0">
-          <button
-            onClick={handleAddToCart}
-            disabled={isAdding || !inStock}
-            className="flex w-full items-center justify-center gap-2 rounded-sm bg-foreground px-3 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.15em] text-background transition hover:bg-foreground/90 disabled:opacity-60"
-          >
-            {isAdding ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              inStock && <ShoppingBag className="h-3.5 w-3.5" />
-            )}
-            {isAdding ? "Aguarde" : inStock ? "Adicionar" : "Esgotado"}
-          </button>
-        </div>
-
-        {!inStock && (
-          <div className="absolute inset-0 flex items-center justify-center bg-background/70 backdrop-blur-[1px]">
-            <span className="bg-foreground px-4 py-1 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-background">
-              Esgotado
-            </span>
-          </div>
-        )}
+      {/* Footer */}
+      <div className="p-3 pt-0 sm:p-4 sm:pt-0">
+        <button
+          onClick={handleAddToCart}
+          disabled={isAdding || !inStock}
+          type="button"
+          className="flex w-full items-center justify-center gap-2 rounded-sm border border-foreground/25 px-3 py-2.5 text-[0.65rem] font-normal uppercase tracking-[0.2em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-50"
+        >
+          {isAdding ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            inStock && <ShoppingBag className="h-3.5 w-3.5" />
+          )}
+          {isAdding ? "Aguarde" : inStock ? "Adicionar" : "Esgotado"}
+        </button>
       </div>
-    </Link>
+
+      {!inStock && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-background/70 backdrop-blur-[1px]">
+          <span className="bg-foreground px-4 py-1 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-background">
+            Esgotado
+          </span>
+        </div>
+      )}
+    </div>
   );
 };
 

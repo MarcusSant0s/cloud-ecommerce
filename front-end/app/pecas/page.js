@@ -11,7 +11,7 @@ export const metadata = {
 
 export default async function Page({ searchParams }) {
 
-  const { page = 0, size = 10, categoryId, collectionId, name } = await searchParams;
+  const { page = 0, size = 12, categoryId, collectionId, name } = await searchParams;
 
   const productQuery = new URLSearchParams({
     page: String(page),

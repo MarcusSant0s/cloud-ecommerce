@@ -6,7 +6,7 @@ const ProductSection = async () => {
 
   // fetchJson returns null when the API is down or times out — degrade gracefully.
   // Not cached: an admin edit or delete has to show up on the next visit, not minutes later.
-  const data = await fetchJson('/product?size=10', {
+  const data = await fetchJson('/product?size=8', {
     cache: 'no-store',
   });
   const products = Array.isArray(data?.content) ? data.content : [];
@@ -24,12 +24,12 @@ const ProductSection = async () => {
           </h2>
           <div className="mt-4 h-px w-12 bg-foreground/30" />
           <p className="mt-4 max-w-2xl text-center text-sm text-muted-foreground">
-            Confira nossos itens mais populares e as últimas novidades
+            Banho de ouro 18k e prata 925, com garantia e acabamento feito para durar
           </p>
         </div>
 
         {products.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {products.map(product => (
               <ProductCard key={product.id} product={product} />
             ))}
