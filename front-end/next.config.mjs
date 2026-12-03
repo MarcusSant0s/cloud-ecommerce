@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // Drop "X-Powered-By: Next.js": it only tells a scanner what to probe for.
+  poweredByHeader: false,
   images: {
     // Serve AVIF when the browser supports it (~20–30% smaller than WebP), else WebP.
     formats: ["image/avif", "image/webp"],
