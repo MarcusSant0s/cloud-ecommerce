@@ -1,5 +1,7 @@
+import { SITE_URL } from "@/lib/site";
+
 export default function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const baseUrl = SITE_URL;
 
   return [
     { url: baseUrl, lastModified: new Date(), changeFrequency: "daily", priority: 1 },

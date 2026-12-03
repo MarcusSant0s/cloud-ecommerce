@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { fetchJson } from "@/lib/server-api"
+import { STORE_ADDRESS } from "@/lib/site"
 
 const colHead = "mb-4 text-[0.6rem] font-medium uppercase tracking-[0.25em] text-muted-foreground"
 const colLink = "text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -25,6 +26,13 @@ const Footer = async () => {
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               Peças selecionadas com curadoria. Elegância não é ser notada — é ser lembrada.
             </p>
+            <address className="text-sm not-italic leading-relaxed text-muted-foreground">
+              {STORE_ADDRESS.street}
+              <br />
+              {STORE_ADDRESS.neighborhood}, {STORE_ADDRESS.city} - {STORE_ADDRESS.state}
+              <br />
+              CEP {STORE_ADDRESS.postalCode}
+            </address>
           </div>
 
           {/* Coleções */}

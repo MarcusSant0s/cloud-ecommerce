@@ -8,6 +8,7 @@ import CookieConsent from "@/components/CookieConsent";
 import { Toaster } from "sonner";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CartProvider } from "@/lib/use-cart";
+import { BRAND, SITE_URL } from "@/lib/site";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -43,13 +44,14 @@ export const viewport = {
   ],
 };
 
-const BRAND = "Brenda Nunes";
 const TAGLINE = "Semijoias";
 const DESCRIPTION =
   "Semijoias com banho de ouro 18k e prata 925, escolhidas peça a peça. " +
   "Elegância não é ser notada — é ser lembrada.";
 
 export const metadata = {
+  // Resolves relative canonical and Open Graph URLs (e.g. on /pecas/[id]).
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${BRAND} | ${TAGLINE}`,
     template: `%s | ${BRAND}`,
