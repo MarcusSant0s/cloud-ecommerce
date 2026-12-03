@@ -254,6 +254,7 @@ jobs:
           as_user() { sudo -u ec2-user -H "$@"; }
 
           cd /home/ec2-user/cloud-ecommerce
+          before=$(as_user git rev-parse HEAD)
           as_user git pull origin main
 
           # /run is tmpfs: /run/commerce.env disappears on every reboot, so it
@@ -288,6 +289,19 @@ jobs:
           fi
 
           echo "Deploy healthy."
+
+          # nginx.conf is bind-mounted as a single file. git pull replaces that
+          # file, and `up -d` does not recreate nginx, so the running nginx keeps
+          # the old config. When it changed, validate the new one in a throwaway
+          # container (on the same network, so upstream names resolve) and only
+          # then recreate nginx. A broken config fails the deploy instead of
+          # taking the site down.
+          if ! as_user git diff --quiet "$before" HEAD -- nginx.conf; then
+            echo "nginx.conf changed: validating and recreating nginx"
+            as_user docker compose -f docker-compose.yml run --rm --no-deps nginx nginx -t
+            as_user docker compose -f docker-compose.yml up -d --force-recreate --no-deps nginx
+          fi
+
           # Drop whatever the new deploy left unused.
           docker image prune -f
           EOF
@@ -326,3 +340,35 @@ jobs:
             echo "::error::Deploy finished with SSM status: $STATUS"
             exit 1
           fi
+
+  # Opens a real product page on the live site in headless Chromium and fails
+  # if the product name is missing from the server HTML or from the screen
+  # after hydration. A 200 status alone would miss a page that breaks in
+  # JavaScript. See scripts/smoke-product-page.mjs.
+  smoke:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://brendanunes.online
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Installed here, not in front-end/package.json, so the production image
+      # does not carry a browser-automation dependency.
+      - name: Install Playwright and Chromium
+        working-directory: ./scripts
+        run: |
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Smoke-test a product page
+        run: node scripts/smoke-product-page.mjs

@@ -8,6 +8,8 @@
 # Node
 front-end/node_modules/
 front-end/.next/
+scripts/node_modules/
+scripts/package*.json
 
 # Java/Maven
 API/target/
