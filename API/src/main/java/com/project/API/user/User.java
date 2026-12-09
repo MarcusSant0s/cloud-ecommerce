@@ -86,6 +86,10 @@ public class User implements UserDetails {
         return password;
     }
 
+    public void setPassword(String encodedPassword) {
+        this.password = encodedPassword;
+    }
+
     @Override public boolean isAccountNonExpired() { return true; }
     @Override public boolean isAccountNonLocked() { return true; }
     @Override public boolean isCredentialsNonExpired() { return true; }
