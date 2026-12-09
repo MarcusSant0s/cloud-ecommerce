@@ -99,7 +99,7 @@ jobs:
           SPRING_DATASOURCE_PASSWORD: ci-only
           # Same names the prod profile reads, with throwaway CI values.
           DB_USER: commerce
-          SENHA_RDS: ci-only
+          DB_PASSWORD: ci-only
           RDS_ENDPOINT: localhost
           MERCADOPAGO_ACCESS_TOKEN: TEST-ci-token
           MERCADOPAGO_WEBHOOK_SECRET: ci-webhook-secret
