@@ -131,7 +131,7 @@ Defined in the root `.env` and consumed by `docker-compose.yml`:
 | `MP_WEBHOOK_SECRET` | Mercado Pago webhook signing secret ("assinatura secreta") used to verify `POST /order/webhook`. Blank => signature check skipped (logs a warning). Required in prod for real payments. |
 | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | AWS credentials for S3 (region `sa-east-1`). These exact names are what the AWS SDK's default credential chain reads. |
 | `EMAIL_ADMIN` / `PASSWORD_ADMIN` | Credentials for the auto-seeded admin user |
-| `APP_BASE_URL` | Public HTTPS base URL (scheme + host, e.g. `https://ecommerce-marcus.duckdns.org`). Builds the frontend's `NEXT_PUBLIC_API_URL`, the MP webhook notification URL, and the MP back URLs. |
+| `APP_BASE_URL` | Public HTTPS base URL (scheme + host, e.g. `https://brendanunes.online`). Builds the MP webhook notification URL, and the MP back URLs. |
 | `APP_SEED_DEMO_DATA` | `true` to seed the demo dataset (products, users, orders) on startup. Default `false`. Idempotent — skips if products already exist. |
 | `PAYMENTS_DEMO_MODE` | `true` to skip Mercado Pago at checkout and simulate an approved payment (order marked PAID, stock decremented, cart cleared). Default `false`. Use on demos without a real MP token. |
 
